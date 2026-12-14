@@ -1,0 +1,6 @@
+{
+  "name": "IntelliData AI Skill Studio",
+  "description": "Enterprise-grade local agentic data analytics skill builder, security verifier, and interactive package workbench.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

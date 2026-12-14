@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{REPORT_TITLE}}</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 32px 20px;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 26px;
+      line-height: 1.25;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+    }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      margin: 0 0 14px 0;
+      font-size: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    li { margin-bottom: 6px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      background: #f1f5f9;
+    }
+    td.num, th.num {
+      text-align: right;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .chart-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .chart-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      background: #ffffff;
+      overflow-x: auto;
+    }
+    .chart-card h3 {
+      margin: 0 0 12px 0;
+      font-size: 15px;
+    }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>{{REPORT_TITLE}}</h1>
+      <div class="meta">Generated {{GENERATED_AT}} &middot; Source format: {{SOURCE_FORMAT}} &middot; Local execution</div>
+    </header>
+
+    <div class="kpi-grid">{{KPI_CARDS}}</div>
+
+    <section>
+      <h2>Executive Summary (Measured Facts)</h2>
+      <ul>{{MEASURED_FACTS}}</ul>
+    </section>
+
+    <section>
+      <h2>Dataset Overview &amp; Data Quality Findings</h2>
+      <p class="meta">Numeric columns: {{NUMERIC_COLS}} | Categorical columns: {{CATEGORICAL_COLS}}</p>
+      <ul>{{QUALITY_WARNINGS}}</ul>
+    </section>
+
+    <section>
+      <h2>Descriptive Statistics</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Column</th>
+            <th class="num">Count</th>
+            <th class="num">Mean</th>
+            <th class="num">Median</th>
+            <th class="num">Std Dev</th>
+            <th class="num">Min</th>
+            <th class="num">Max</th>
+          </tr>
+        </thead>
+        <tbody>{{STATS_ROWS}}</tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Anomalies &amp; Outliers</h2>
+      <ul>{{ANOMALIES}}</ul>
+    </section>
+
+    <section>
+      <h2>Visualizations</h2>
+      <div class="chart-grid">{{CHARTS}}</div>
+    </section>
+
+    <section>
+      <h2>Business Recommendations</h2>
+      <ul>{{RECOMMENDATIONS}}</ul>
+    </section>
+
+    <section>
+      <h2>Methodology &amp; Limitations</h2>
+      <ul>{{LIMITATIONS}}</ul>
+    </section>
+
+    <footer>Generated locally by IntelliData AI Enterprise Data Analytics Skill.</footer>
+  </div>
+</body>
+</html>

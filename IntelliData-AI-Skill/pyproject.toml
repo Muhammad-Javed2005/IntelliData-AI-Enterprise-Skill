@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "intellidata-ai-skill"
+version = "1.0.0"
+description = "Enterprise-grade, locally executing Agentic Data Analytics Skill for CSV, Excel, JSON, DuckDB SQL, statistical analysis, visualization, and automated reporting."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+  "duckdb>=1.1.0,<3.0.0",
+  "pandas>=2.2.0,<4.0.0",
+  "openpyxl>=3.1.2,<4.0.0",
+  "sqlglot>=25.0.0,<32.0.0",
+  "matplotlib>=3.8.0,<4.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0,<10.0.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["scripts*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["scripts"]
